@@ -26,13 +26,13 @@ export function PhotoStrip({ photos, selectedId, onSelect }: Props) {
               <div className="relative aspect-[3/2] bg-line">
                 <img src={assetUrl(ph.url)} alt={ph.caption} loading="lazy" className="h-full w-full object-cover" />
                 {ph.id === latest && (
-                  <span className="absolute left-2 top-2 rounded bg-accent px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white">
+                  <span className="absolute left-2 top-2 rounded bg-accent px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white">
                     Latest
                   </span>
                 )}
               </div>
             </button>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">{shortDate(ph.date)}</p>
+            <p className="mt-2 text-[11px] uppercase tracking-wider text-muted">{shortDate(ph.date)}</p>
             <p className="text-sm font-medium leading-snug">{ph.stage}</p>
           </li>
         );

@@ -13,7 +13,7 @@ export function Milestones({ items }: { items: Property["milestones"] }) {
               className={`absolute inset-x-0 top-0 h-1 rounded-full ${m.done ? "bg-accent" : current ? "bg-accent/35" : "bg-line"}`}
             />
             <p className={`text-sm font-semibold leading-snug ${m.done || current ? "" : "text-muted"}`}>{m.title}</p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <p className="mt-1 text-[11px] uppercase tracking-wider text-muted">
               {m.done ? "Done" : current ? "Next" : "Planned"} · {shortDate(m.date)}
             </p>
           </li>

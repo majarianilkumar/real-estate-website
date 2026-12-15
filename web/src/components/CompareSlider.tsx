@@ -34,7 +34,7 @@ export function CompareSlider({ before, after, beforeLabel, afterLabel, beforeAl
   return (
     <div
       ref={box}
-      className="relative aspect-[3/2] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl bg-line"
+      className="relative aspect-[3/2] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl bg-line"
       onPointerDown={(e) => {
         dragging.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -53,10 +53,10 @@ export function CompareSlider({ before, after, beforeLabel, afterLabel, beforeAl
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       />
 
-      <span className="pointer-events-none absolute left-4 top-4 max-w-[45%] rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white">
+      <span className="pointer-events-none absolute left-4 top-4 max-w-[45%] rounded-md bg-ink/80 px-2.5 py-1.5 text-[11px] uppercase tracking-wider text-white">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 max-w-[45%] rounded-md bg-accent px-2.5 py-1.5 text-right font-mono text-[11px] uppercase tracking-wider text-white">
+      <span className="pointer-events-none absolute right-4 top-4 max-w-[45%] rounded-md bg-accent px-2.5 py-1.5 text-right text-[11px] uppercase tracking-wider text-white">
         {afterLabel}
       </span>
 

@@ -21,29 +21,39 @@ function Content({ p }: { p: Property }) {
 
   return (
     <>
-      <section className="blueprint border-b border-line">
-        <div className="mx-auto max-w-7xl px-5 pb-10 pt-8 sm:px-8">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+      <section className="relative m-3 min-h-[min(80svh,720px)] overflow-hidden rounded-[28px] bg-steel text-white">
+        <img
+          src={assetUrl(p.renders[0].url)}
+          alt={`${p.name} estimated final render`}
+          className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/10 to-ink/75" />
+        <div className="relative flex min-h-[min(80svh,720px)] flex-col px-6 pb-8 pt-32 sm:px-12 sm:pb-12">
+          <Link
+            to="/"
+            className="inline-flex w-fit items-center gap-2 text-sm font-medium uppercase tracking-wide hover:underline"
+          >
             <ArrowLeft className="size-4" /> All projects
           </Link>
-          <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-dark">
-                {p.type} · {p.location.city}, {p.location.region}
+          <h1 className="headline mt-10 max-w-5xl text-[clamp(3rem,9vw,8rem)]">{p.name}</h1>
+
+          <div className="mt-auto flex flex-col justify-between gap-8 pt-14 lg:flex-row lg:items-end">
+            <div className="max-w-xl">
+              <p className="text-sm font-medium uppercase tracking-wide text-white/80">
+                {p.type} <span className="mx-1 opacity-50">|</span> {p.location.city}, {p.location.region}
               </p>
-              <h1 className="font-display mt-3 text-5xl font-semibold leading-[1.02] sm:text-6xl">{p.name}</h1>
-              <p className="mt-5 text-lg text-muted">{p.description}</p>
-              <p className="mt-3 text-sm text-muted">Developer: {p.developer}</p>
+              <p className="mt-3 text-lg font-light text-white/85">{p.description}</p>
+              <p className="mt-3 text-sm text-white/65">Developer: {p.developer}</p>
             </div>
-            <div className="flex shrink-0 gap-8 border-t border-ink/15 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div className="grid w-full max-w-sm grid-cols-2 gap-6 rounded-3xl bg-white p-6 text-ink shadow-2xl">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{p.status}</p>
-                <p className="font-display text-5xl font-semibold text-accent-dark">{p.progress}%</p>
+                <p className="text-xs uppercase tracking-wide text-muted">{p.status}</p>
+                <p className="font-display text-5xl font-light">{p.progress}%</p>
                 <p className="text-sm text-muted">built</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-muted">Handover</p>
-                <p className="font-display text-3xl font-semibold">{monthYear(p.estimatedCompletion)}</p>
+                <p className="text-xs uppercase tracking-wide text-muted">Handover</p>
+                <p className="font-display text-3xl font-light">{monthYear(p.estimatedCompletion)}</p>
                 <p className="text-sm text-muted">estimated</p>
               </div>
             </div>
@@ -51,11 +61,11 @@ function Content({ p }: { p: Property }) {
         </div>
       </section>
 
-      <div className="mx-auto mt-10 grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="min-w-0 space-y-12">
+      <div className="mx-auto mt-16 grid max-w-7xl gap-12 px-6 sm:px-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-20">
           <section aria-labelledby="compare-h">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <h2 id="compare-h" className="font-display text-3xl font-semibold">
+              <h2 id="compare-h" className="font-display text-4xl font-light">
                 Today vs. final
               </h2>
               <div className="flex gap-2" role="group" aria-label="Choose final render">
@@ -64,8 +74,8 @@ function Content({ p }: { p: Property }) {
                     key={r.id}
                     onClick={() => setRenderId(r.id)}
                     aria-pressed={r.id === renderId}
-                    className={`rounded-full border px-3.5 py-1 text-sm transition ${
-                      r.id === renderId ? "border-ink bg-ink text-white" : "border-line bg-card hover:border-ink/40"
+                    className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                      r.id === renderId ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:border-ink/40"
                     }`}
                   >
                     {r.title}
@@ -89,12 +99,12 @@ function Content({ p }: { p: Property }) {
 
           {p.model && (
             <section aria-labelledby="3d-h">
-              <h2 id="3d-h" className="font-display mb-4 text-3xl font-semibold">
+              <h2 id="3d-h" className="font-display mb-5 text-4xl font-light">
                 3D view
               </h2>
               <Suspense
                 fallback={
-                  <div className="grid aspect-[16/10] w-full place-items-center rounded-2xl border border-line bg-card text-muted">
+                  <div className="grid aspect-[16/10] w-full place-items-center rounded-3xl border border-line bg-white text-muted">
                     Loading 3D model…
                   </div>
                 }
@@ -108,21 +118,21 @@ function Content({ p }: { p: Property }) {
           )}
 
           <section aria-labelledby="photos-h">
-            <h2 id="photos-h" className="font-display mb-4 text-3xl font-semibold">
+            <h2 id="photos-h" className="font-display mb-5 text-4xl font-light">
               Progress photos
             </h2>
             <PhotoStrip photos={photos} selectedId={photoId} onSelect={setPhotoId} />
           </section>
 
           <section aria-labelledby="miles-h">
-            <h2 id="miles-h" className="font-display mb-5 text-3xl font-semibold">
+            <h2 id="miles-h" className="font-display mb-6 text-4xl font-light">
               Milestones
             </h2>
             <Milestones items={p.milestones} />
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
           <CostPanel p={p} />
         </aside>
       </div>
@@ -136,15 +146,15 @@ export default function PropertyPage() {
 
   if (error instanceof NotFoundError) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-        <h1 className="font-display text-4xl font-semibold">Project not found</h1>
+      <div className="mx-auto max-w-3xl px-5 py-40 text-center">
+        <h1 className="font-display text-4xl font-light">Project not found</h1>
         <Link to="/" className="mt-6 inline-block text-accent-dark underline">
           Back to all projects
         </Link>
       </div>
     );
   }
-  if (error) return <p className="mx-auto max-w-3xl px-5 py-24 text-bad">Could not load this project.</p>;
-  if (loading || !data) return <p className="mx-auto max-w-3xl px-5 py-24 text-muted">Loading…</p>;
+  if (error) return <p className="mx-auto max-w-3xl px-5 py-40 text-bad">Could not load this project.</p>;
+  if (loading || !data) return <p className="mx-auto max-w-3xl px-5 py-40 text-muted">Loading…</p>;
   return <Content key={data.slug} p={data} />;
 }

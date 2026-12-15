@@ -318,15 +318,15 @@ export default function HouseViewer({ model, progress }: Props) {
     <div>
       <div
         ref={host}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line"
-        style={{ background: "radial-gradient(ellipse at 50% 30%, #ffffff 0%, #F4F1EA 55%, #E6E1D5 100%)" }}
+        className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-line"
+        style={{ background: "radial-gradient(ellipse at 50% 30%, #ffffff 0%, #EEF1F4 55%, #DCE2E8 100%)" }}
         role="img"
         aria-label="Interactive 3D model of the building. Drag to rotate, scroll to zoom."
       >
-        <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white">
+        <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-md bg-ink/80 px-2.5 py-1.5 text-[11px] uppercase tracking-wider text-white">
           {stageName(stage)} · {stage}%
         </span>
-        <span className="pointer-events-none absolute bottom-3 left-4 z-10 font-mono text-[11px] uppercase tracking-wider text-muted">
+        <span className="pointer-events-none absolute bottom-3 left-4 z-10 text-[11px] uppercase tracking-wider text-muted">
           Drag to rotate · scroll to zoom
         </span>
         <button
@@ -340,7 +340,7 @@ export default function HouseViewer({ model, progress }: Props) {
 
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <label className="flex min-w-[240px] flex-1 items-center gap-3 text-sm">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">Construction stage</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted">Construction stage</span>
           <input
             type="range"
             min={0}

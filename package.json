@@ -11,7 +11,7 @@
     "test": "npm run test -w server",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
     "build:demo": "npm run build:demo -w web",
-    "generate:sample": "python3 scripts/generate_sample_data.py"
+    "generate:sample": "python3 scripts/generate_sample_data.py && python3 scripts/generate_hero.py"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
