@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { assetUrl } from "../api";
 import { money, monthYear } from "../lib/format";
@@ -8,60 +8,67 @@ import { ProgressBar } from "./ProgressBar";
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-      <dd className="mt-0.5 text-[15px] font-medium">{value}</dd>
+      <dt className="text-sm font-bold text-muted">{label}</dt>
+      <dd className="mt-0.5 text-lg font-semibold">{value}</dd>
     </div>
   );
 }
 
 export function PropertyCard({ p }: { p: PropertySummary }) {
   return (
-    <Link to={`/p/${p.slug}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-line">
+    <Link
+      to={`/p/${p.slug}`}
+      className="group flex flex-col overflow-hidden rounded-[18px] bg-sand shadow-[0_4px_30px_rgb(43_27_18/0.12)] transition hover:-translate-y-1"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-track">
         <img
           src={assetUrl(p.coverUrl)}
           alt={`${p.name} construction site, latest photo`}
-          className="absolute inset-0 h-full w-full object-cover object-[50%_65%] transition duration-700 group-hover:scale-[1.03]"
+          className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
         />
         <img
           src={assetUrl(p.renderUrl)}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_65%] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           loading="lazy"
         />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/35 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-md bg-ink px-3 py-1.5 text-xs font-bold text-white">
           {p.status}
         </span>
-        <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/90 text-ink transition group-hover:bg-ink group-hover:text-white">
-          <ArrowUpRight className="size-5" />
-        </span>
-        <div className="absolute bottom-4 left-4 w-28 overflow-hidden rounded-xl border-2 border-white shadow-lg transition-opacity duration-300 group-hover:opacity-0">
+        <div className="absolute bottom-4 right-4 w-28 overflow-hidden rounded-lg border-2 border-white shadow-lg transition-opacity duration-300 group-hover:opacity-0">
           <img src={assetUrl(p.renderUrl)} alt="" aria-hidden="true" className="aspect-[3/2] w-full object-cover" />
-          <span className="absolute inset-x-0 bottom-0 bg-ink/70 py-0.5 text-center text-[9px] uppercase tracking-wider text-white">
+          <span className="absolute inset-x-0 bottom-0 bg-ink/75 py-0.5 text-center text-[9px] font-bold text-white">
             Final render
           </span>
         </div>
       </div>
 
-      <div className="px-1 pt-5">
-        <p className="text-sm uppercase tracking-wide text-muted">
-          {p.type} <span className="mx-1 text-line">|</span> {p.location.city}
+      <div className="flex flex-1 flex-col gap-3.5 p-5">
+        <h3 className="font-display text-[22px] font-bold leading-tight">{p.name}</h3>
+        <p className="flex items-center gap-2 text-base font-semibold text-muted">
+          <MapPin className="size-[18px]" /> {p.location.city}
+          <span className="text-muted/50">·</span> {p.type}
         </p>
-        <h3 className="font-display mt-1.5 text-3xl font-normal leading-tight">{p.name}</h3>
 
-        <div className="mt-4 flex items-center gap-3">
+        <div>
+          <div className="mb-2 flex items-baseline justify-between text-sm font-bold">
+            <span className="text-muted">Built</span>
+            <span>{p.progress}%</span>
+          </div>
           <ProgressBar value={p.progress} label={`${p.name} progress`} />
-          <span className="text-sm font-medium tabular-nums">{p.progress}%</span>
         </div>
 
-        <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-ink/10 pt-4">
+        <dl className="grid grid-cols-2 gap-3">
           <Fact label="Budget" value={money(p.budget, p.currency)} />
-          <Fact label="From" value={money(p.priceFrom, p.currency)} />
-          <Fact label="Ready" value={monthYear(p.estimatedCompletion)} />
+          <Fact label="Handover" value={monthYear(p.estimatedCompletion)} />
         </dl>
+
+        <div className="mt-auto flex items-center justify-between pt-2">
+          <p className="font-display text-[22px] font-bold">From {money(p.priceFrom, p.currency)}</p>
+          <span className="rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white">View</span>
+        </div>
       </div>
     </Link>
   );

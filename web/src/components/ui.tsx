@@ -1,53 +1,45 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-type Tone = "dark" | "light" | "ghost" | "ghost-dark";
+type Tone = "dark" | "outline" | "light";
 
 const TONES: Record<Tone, string> = {
-  dark: "bg-ink text-white hover:bg-ink/85",
-  light: "bg-white text-ink hover:bg-white/85",
-  ghost: "border border-white/60 text-white hover:bg-white/15",
-  "ghost-dark": "border border-ink/25 text-ink hover:bg-ink/5",
+  dark: "bg-ink text-white hover:bg-muted",
+  outline: "border-2 border-ink text-ink hover:bg-ink hover:text-white",
+  light: "bg-white text-ink hover:bg-sand-light",
 };
 
 const BASE =
-  "inline-flex h-11 items-center gap-3 rounded-full px-6 text-[13px] font-medium uppercase tracking-wide transition";
+  "inline-flex h-[52px] items-center justify-center rounded-lg px-7 text-base font-semibold transition";
 
-interface PillProps {
+interface ButtonProps {
   tone?: Tone;
   children: ReactNode;
   to?: string;
   onClick?: () => void;
+  type?: "button" | "submit";
+  className?: string;
 }
 
-/** Rounded call-to-action with a small trailing dot. */
-export function Pill({ tone = "dark", children, to, onClick }: PillProps) {
-  const cls = `${BASE} ${TONES[tone]}`;
-  const inner = (
-    <>
-      {children}
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-    </>
-  );
+/** Rectangular call-to-action, as a link when `to` is given. */
+export function Button({ tone = "dark", children, to, onClick, type = "button", className = "" }: ButtonProps) {
+  const cls = `${BASE} ${TONES[tone]} ${className}`;
   return to ? (
     <Link to={to} className={cls}>
-      {inner}
+      {children}
     </Link>
   ) : (
-    <button type="button" onClick={onClick} className={cls}>
-      {inner}
+    <button type={type} onClick={onClick} className={cls}>
+      {children}
     </button>
   );
 }
 
-/** "/ Label" section marker. */
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+export function SectionHeading({ title, sub }: { title: string; sub?: string }) {
   return (
-    <p className={`text-sm font-medium uppercase tracking-wide ${light ? "text-white/70" : "text-muted"}`}>
-      <span aria-hidden="true" className="mr-2">
-        /
-      </span>
-      {children}
-    </p>
+    <div className="mx-auto max-w-3xl text-center">
+      <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-[40px]">{title}</h2>
+      {sub && <p className="mt-4 text-lg font-semibold leading-relaxed text-muted">{sub}</p>}
+    </div>
   );
 }

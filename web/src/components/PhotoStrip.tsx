@@ -23,7 +23,7 @@ export function PhotoStrip({ photos, selectedId, onSelect }: Props) {
                 active ? "border-accent" : "border-transparent hover:border-ink/30"
               }`}
             >
-              <div className="relative aspect-[3/2] bg-line">
+              <div className="relative aspect-[3/2] bg-sand">
                 <img src={assetUrl(ph.url)} alt={ph.caption} loading="lazy" className="h-full w-full object-cover" />
                 {ph.id === latest && (
                   <span className="absolute left-2 top-2 rounded bg-accent px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white">

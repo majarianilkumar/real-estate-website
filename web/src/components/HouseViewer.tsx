@@ -318,8 +318,8 @@ export default function HouseViewer({ model, progress }: Props) {
     <div>
       <div
         ref={host}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-line"
-        style={{ background: "radial-gradient(ellipse at 50% 30%, #ffffff 0%, #EEF1F4 55%, #DCE2E8 100%)" }}
+        className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-line"
+        style={{ background: "radial-gradient(ellipse at 50% 30%, #ffffff 0%, #FBF3EC 55%, #E9D9CE 100%)" }}
         role="img"
         aria-label="Interactive 3D model of the building. Drag to rotate, scroll to zoom."
       >
@@ -332,7 +332,7 @@ export default function HouseViewer({ model, progress }: Props) {
         <button
           onClick={toggleRotate}
           aria-label={rotating ? "Pause rotation" : "Start rotation"}
-          className="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-line bg-card/90 hover:border-ink/40"
+          className="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-line bg-white/90 hover:border-ink/40"
         >
           {rotating ? <Pause className="size-4" /> : <Play className="size-4" />}
         </button>
@@ -356,7 +356,7 @@ export default function HouseViewer({ model, progress }: Props) {
             onClick={() => setStage(progress)}
             aria-pressed={stage === progress}
             className={`rounded-full border px-3.5 py-1 text-sm transition ${
-              stage === progress ? "border-ink bg-ink text-white" : "border-line bg-card hover:border-ink/40"
+              stage === progress ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink/40"
             }`}
           >
             Today ({progress}%)
@@ -365,7 +365,7 @@ export default function HouseViewer({ model, progress }: Props) {
             onClick={() => setStage(100)}
             aria-pressed={stage === 100}
             className={`rounded-full border px-3.5 py-1 text-sm transition ${
-              stage === 100 ? "border-ink bg-ink text-white" : "border-line bg-card hover:border-ink/40"
+              stage === 100 ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink/40"
             }`}
           >
             Final
@@ -373,7 +373,7 @@ export default function HouseViewer({ model, progress }: Props) {
           <button
             onClick={() => setStage(0)}
             aria-label="Reset to start"
-            className="grid size-8 place-items-center rounded-full border border-line bg-card hover:border-ink/40"
+            className="grid size-8 place-items-center rounded-full border border-line bg-white hover:border-ink/40"
           >
             <RotateCcw className="size-4" />
           </button>

@@ -34,7 +34,7 @@ export function CompareSlider({ before, after, beforeLabel, afterLabel, beforeAl
   return (
     <div
       ref={box}
-      className="relative aspect-[3/2] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl bg-line"
+      className="relative aspect-[3/2] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[18px] bg-sand"
       onPointerDown={(e) => {
         dragging.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);

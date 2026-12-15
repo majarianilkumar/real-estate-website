@@ -7,7 +7,7 @@ import { CostPanel } from "../components/CostPanel";
 import { Milestones } from "../components/Milestones";
 import { PhotoStrip } from "../components/PhotoStrip";
 import { useAsync } from "../hooks";
-import { monthYear, shortDate } from "../lib/format";
+import { money, monthYear, shortDate } from "../lib/format";
 import type { Property } from "../types";
 
 const HouseViewer = lazy(() => import("../components/HouseViewer"));
@@ -21,51 +21,50 @@ function Content({ p }: { p: Property }) {
 
   return (
     <>
-      <section className="relative m-3 min-h-[min(80svh,720px)] overflow-hidden rounded-[28px] bg-steel text-white">
-        <img
-          src={assetUrl(p.renders[0].url)}
-          alt={`${p.name} estimated final render`}
-          className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/10 to-ink/75" />
-        <div className="relative flex min-h-[min(80svh,720px)] flex-col px-6 pb-8 pt-32 sm:px-12 sm:pb-12">
-          <Link
-            to="/"
-            className="inline-flex w-fit items-center gap-2 text-sm font-medium uppercase tracking-wide hover:underline"
-          >
-            <ArrowLeft className="size-4" /> All projects
+      <section className="bg-paper pb-16">
+        <div className="mx-auto max-w-7xl px-6 pt-2 sm:px-12">
+          <Link to="/" className="inline-flex items-center gap-2.5 text-lg font-semibold hover:text-muted">
+            <ArrowLeft className="size-5" /> All projects
           </Link>
-          <h1 className="headline mt-10 max-w-5xl text-[clamp(3rem,9vw,8rem)]">{p.name}</h1>
-
-          <div className="mt-auto flex flex-col justify-between gap-8 pt-14 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
-              <p className="text-sm font-medium uppercase tracking-wide text-white/80">
+          <div className="mt-6 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="text-lg font-semibold text-muted">
                 {p.type} <span className="mx-1 opacity-50">|</span> {p.location.city}, {p.location.region}
               </p>
-              <p className="mt-3 text-lg font-light text-white/85">{p.description}</p>
-              <p className="mt-3 text-sm text-white/65">Developer: {p.developer}</p>
+              <h1 className="font-display mt-3 text-5xl font-extrabold leading-[1.1] sm:text-7xl">{p.name}</h1>
+              <p className="mt-5 text-lg font-semibold leading-relaxed text-muted">{p.description}</p>
+              <p className="mt-3 text-sm font-bold text-muted">Developer: {p.developer}</p>
             </div>
-            <div className="grid w-full max-w-sm grid-cols-2 gap-6 rounded-3xl bg-white p-6 text-ink shadow-2xl">
+            <dl className="flex shrink-0 gap-10 rounded-[18px] bg-white px-8 py-7 shadow-[0_4px_30px_rgb(43_27_18/0.12)]">
               <div>
-                <p className="text-xs uppercase tracking-wide text-muted">{p.status}</p>
-                <p className="font-display text-5xl font-light">{p.progress}%</p>
-                <p className="text-sm text-muted">built</p>
+                <dd className="font-display text-4xl font-bold sm:text-5xl">{p.progress}%</dd>
+                <dt className="mt-1 text-base font-semibold text-muted">Built, {p.status.toLowerCase()}</dt>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-muted">Handover</p>
-                <p className="font-display text-3xl font-light">{monthYear(p.estimatedCompletion)}</p>
-                <p className="text-sm text-muted">estimated</p>
+                <dd className="font-display text-4xl font-bold sm:text-5xl">{monthYear(p.estimatedCompletion)}</dd>
+                <dt className="mt-1 text-base font-semibold text-muted">Handover</dt>
               </div>
-            </div>
+              <div>
+                <dd className="font-display text-4xl font-bold sm:text-5xl">{money(p.costs.budget, p.costs.currency)}</dd>
+                <dt className="mt-1 text-base font-semibold text-muted">Budget</dt>
+              </div>
+            </dl>
+          </div>
+          <div className="mt-8 h-[260px] overflow-hidden rounded-[28px] bg-sand sm:h-[400px]">
+            <img
+              src={assetUrl(p.renders[0].url)}
+              alt={`${p.name} estimated final render`}
+              className="h-full w-full object-cover object-[50%_65%]"
+            />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto mt-16 grid max-w-7xl gap-12 px-6 sm:px-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-8 sm:px-12 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-20">
           <section aria-labelledby="compare-h">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <h2 id="compare-h" className="font-display text-4xl font-light">
+              <h2 id="compare-h" className="font-display text-3xl font-extrabold sm:text-[40px]">
                 Today vs. final
               </h2>
               <div className="flex gap-2" role="group" aria-label="Choose final render">
@@ -74,8 +73,8 @@ function Content({ p }: { p: Property }) {
                     key={r.id}
                     onClick={() => setRenderId(r.id)}
                     aria-pressed={r.id === renderId}
-                    className={`rounded-full border px-4 py-1.5 text-sm transition ${
-                      r.id === renderId ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:border-ink/40"
+                    className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${
+                      r.id === renderId ? "border-ink bg-ink text-white" : "border-ink text-ink hover:bg-sand/50"
                     }`}
                   >
                     {r.title}
@@ -99,12 +98,12 @@ function Content({ p }: { p: Property }) {
 
           {p.model && (
             <section aria-labelledby="3d-h">
-              <h2 id="3d-h" className="font-display mb-5 text-4xl font-light">
+              <h2 id="3d-h" className="font-display mb-5 text-3xl font-extrabold sm:text-[40px]">
                 3D view
               </h2>
               <Suspense
                 fallback={
-                  <div className="grid aspect-[16/10] w-full place-items-center rounded-3xl border border-line bg-white text-muted">
+                  <div className="grid aspect-[16/10] w-full place-items-center rounded-[18px] border border-line bg-white text-muted">
                     Loading 3D model…
                   </div>
                 }
@@ -118,14 +117,14 @@ function Content({ p }: { p: Property }) {
           )}
 
           <section aria-labelledby="photos-h">
-            <h2 id="photos-h" className="font-display mb-5 text-4xl font-light">
+            <h2 id="photos-h" className="font-display mb-5 text-3xl font-extrabold sm:text-[40px]">
               Progress photos
             </h2>
             <PhotoStrip photos={photos} selectedId={photoId} onSelect={setPhotoId} />
           </section>
 
           <section aria-labelledby="miles-h">
-            <h2 id="miles-h" className="font-display mb-6 text-4xl font-light">
+            <h2 id="miles-h" className="font-display mb-6 text-3xl font-extrabold sm:text-[40px]">
               Milestones
             </h2>
             <Milestones items={p.milestones} />
@@ -146,15 +145,15 @@ export default function PropertyPage() {
 
   if (error instanceof NotFoundError) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-40 text-center">
-        <h1 className="font-display text-4xl font-light">Project not found</h1>
+      <div className="mx-auto max-w-3xl px-5 py-32 text-center">
+        <h1 className="font-display text-3xl font-extrabold sm:text-[40px]">Project not found</h1>
         <Link to="/" className="mt-6 inline-block text-accent-dark underline">
           Back to all projects
         </Link>
       </div>
     );
   }
-  if (error) return <p className="mx-auto max-w-3xl px-5 py-40 text-bad">Could not load this project.</p>;
-  if (loading || !data) return <p className="mx-auto max-w-3xl px-5 py-40 text-muted">Loading…</p>;
+  if (error) return <p className="mx-auto max-w-3xl px-5 py-32 text-bad">Could not load this project.</p>;
+  if (loading || !data) return <p className="mx-auto max-w-3xl px-5 py-32 text-muted">Loading…</p>;
   return <Content key={data.slug} p={data} />;
 }

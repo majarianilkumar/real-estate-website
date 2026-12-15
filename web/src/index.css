@@ -1,21 +1,20 @@
 @import "tailwindcss";
-@import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource-variable/montserrat";
 
 @theme {
-  --font-display: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-paper: #eef1f4;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fef7f2;
   --color-card: #ffffff;
-  --color-ink: #0c0e11;
-  --color-muted: #667085;
-  --color-line: #dde2e8;
-  --color-accent: #4a78a6;
-  --color-accent-dark: #2f5a85;
-  --color-steel: #2f5a85;
-  --color-slate: #6b88a6;
+  --color-ink: #2b1b12;
+  --color-muted: #4f3527;
+  --color-line: #ead9ce;
+  --color-sand: #ddc7bb;
+  --color-sand-light: #fbf5f1;
+  --color-track: #c9ad9d;
+  --color-accent: #2b1b12;
+  --color-accent-dark: #4f3527;
+  --color-steel: #4f3527;
   --color-ok: #2f7d4f;
   --color-warn: #a96a00;
   --color-bad: #b3261e;
@@ -34,19 +33,11 @@ body {
 }
 
 .font-display {
-  letter-spacing: -0.035em;
-}
-
-/* Giant light headline used on hero banners. */
-.headline {
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 

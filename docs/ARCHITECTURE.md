@@ -30,7 +30,7 @@ flowchart LR
 - `api.ts` is the only file that talks to the network. With `VITE_DEMO=1` it reads `data/properties.json` and filters in the browser; otherwise it calls `/api/*`.
 - `components/CompareSlider.tsx` clips the site photo over the final render using `clip-path`. It supports pointer drag and keyboard arrows.
 - `components/HouseViewer.tsx` renders the 3D view with three.js (lazy-loaded, so the list page stays light). It builds the house from the property's `model` (volumes, floors, roof type) for any construction percentage.
-- Styling is Tailwind v4 with theme tokens in `index.css` (paper, ink, safety-orange accent). Fraunces for headings, Hanken Grotesk for text, JetBrains Mono for figures.
+- Styling is Tailwind v4 with theme tokens in `index.css` (cream paper, sand, deep-brown ink). Montserrat for headings and text.
 
 **Backend (`server/`)**
 - `app.ts` builds the Express app (routes, static images, optional serving of `web/dist`). `index.ts` only starts it.

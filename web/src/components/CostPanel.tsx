@@ -3,7 +3,7 @@ import type { Property } from "../types";
 
 function Bar({ value, tone = "bg-accent" }: { value: number; tone?: string }) {
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-line">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-track">
       <div className={`h-full rounded-full ${tone}`} style={{ width: `${value}%` }} />
     </div>
   );
@@ -17,9 +17,9 @@ export function CostPanel({ p }: { p: Property }) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-line bg-white p-6">
+      <section className="rounded-[18px] bg-sand p-7 shadow-[0_4px_30px_rgb(43_27_18/0.12)]">
         <h2 className="text-[11px] uppercase tracking-wide text-muted">Cost to build</h2>
-        <p className="font-display mt-2 text-5xl font-light">{money(costs.spent, cur)}</p>
+        <p className="font-display mt-2 text-5xl font-bold">{money(costs.spent, cur)}</p>
         <p className="text-sm text-muted">
           spent of {money(costs.budget, cur)} budget ({Math.round(pct(costs.spent, costs.budget))}%)
         </p>
@@ -27,7 +27,7 @@ export function CostPanel({ p }: { p: Property }) {
           <Bar value={pct(costs.spent, costs.budget)} />
         </div>
 
-        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5">
+        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-ink/15 pt-5">
           <div>
             <dt className="text-[10px] uppercase tracking-wider text-muted">Forecast final</dt>
             <dd className="mt-0.5 text-lg font-semibold">{money(costs.forecast, cur)}</dd>
@@ -50,15 +50,15 @@ export function CostPanel({ p }: { p: Property }) {
                   {money(c.spent, cur)} / {money(c.budget, cur)}
                 </span>
               </div>
-              <Bar value={pct(c.spent, c.budget)} tone="bg-steel" />
+              <Bar value={pct(c.spent, c.budget)} tone="bg-muted" />
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-line bg-white p-6">
+      <section className="rounded-[18px] bg-sand p-7 shadow-[0_4px_30px_rgb(43_27_18/0.12)]">
         <h2 className="text-[11px] uppercase tracking-wide text-muted">Homes &amp; pricing</h2>
-        <p className="font-display mt-2 text-3xl font-light">
+        <p className="font-display mt-2 text-2xl font-bold">
           {money(sales.priceFrom, cur)} – {money(sales.priceTo, cur)}
         </p>
         <p className="mt-1 text-sm text-muted">
@@ -67,7 +67,7 @@ export function CostPanel({ p }: { p: Property }) {
         <div className="mt-3">
           <Bar value={pct(sales.reserved, sales.units)} tone="bg-ok" />
         </div>
-        <dl className="mt-5 grid grid-cols-4 gap-2 border-t border-line pt-5 text-center">
+        <dl className="mt-5 grid grid-cols-4 gap-2 border-t border-ink/15 pt-5 text-center">
           {[
             ["m²", specs.areaSqm],
             ["Beds", specs.bedrooms],
