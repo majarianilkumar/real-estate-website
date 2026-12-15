@@ -20,6 +20,26 @@ const Category = z.object({
   spent: z.number(),
 });
 
+const Model = z.object({
+  floorHeight: z.number(),
+  wall: z.string(),
+  accent: z.string(),
+  roof: z.string(),
+  volumes: z
+    .array(
+      z.object({
+        x: z.number(),
+        z: z.number(),
+        w: z.number(),
+        d: z.number(),
+        floors: z.number().int().min(1),
+        roof: z.enum(["flat", "gable"]),
+        wall: z.string().optional(),
+      }),
+    )
+    .min(1),
+});
+
 export const PropertySchema = z.object({
   id: z.string(),
   slug: z.string(),
@@ -54,6 +74,7 @@ export const PropertySchema = z.object({
   milestones: z.array(z.object({ title: z.string(), date: z.string(), done: z.boolean() })),
   photos: z.array(Photo).min(1),
   renders: z.array(Render).min(1),
+  model: Model.optional(),
 });
 
 export type Property = z.infer<typeof PropertySchema>;

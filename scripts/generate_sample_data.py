@@ -52,6 +52,23 @@ STYLES = {
                     vols=[dict(x=240, w=390, n=2, roof="gable"), dict(x=610, w=330, n=1, roof="gable")]),
 }
 
+
+# Simple 3D massing models (metres) used by the web 3D viewer. Replace with real models later.
+MODELS = {
+    "villa": dict(floorHeight=3.4, wall="#F1EDE4", accent="#8A5A3B", roof="#3A3F46", volumes=[
+        dict(x=-4, z=0, w=16, d=11, floors=2, roof="flat"), dict(x=8.5, z=1, w=10, d=9, floors=1, roof="flat")]),
+    "tower": dict(floorHeight=3.1, wall="#DCE3E9", accent="#2F4B63", roof="#3A3F46", volumes=[
+        dict(x=0, z=0, w=12, d=12, floors=11, roof="flat"), dict(x=-10.5, z=0, w=9, d=10, floors=3, roof="flat"),
+        dict(x=10, z=0, w=8, d=10, floors=4, roof="flat")]),
+    "townhouse": dict(floorHeight=3.0, wall="#E9DFD0", accent="#5A4636", roof="#7A3E2E", volumes=[
+        dict(x=(i - 1.5) * 6.5, z=0, w=6.5, d=11, floors=3, roof="gable",
+             wall=["#E9DFD0", "#D9C9B2", "#E4D5C8", "#D3D9D0"][i]) for i in range(4)]),
+    "loft": dict(floorHeight=3.4, wall="#B2583D", accent="#2B2B2B", roof="#2F3237", volumes=[
+        dict(x=0, z=0, w=30, d=13, floors=4, roof="flat")]),
+    "cottage": dict(floorHeight=3.2, wall="#EBDFC6", accent="#4F6F52", roof="#4A4F57", volumes=[
+        dict(x=-6, z=0, w=12, d=9, floors=2, roof="gable"), dict(x=6.5, z=0.5, w=10, d=8, floors=1, roof="gable")]),
+}
+
 STAGE_NAMES = ["Site preparation", "Foundation", "Structure", "Envelope", "Finishing"]
 
 
@@ -481,7 +498,7 @@ def main():
             specs=dict(areaSqm=p["area"], bedrooms=p["beds"], bathrooms=p["baths"], floors=p["floors"]),
             sales=dict(units=p["units"], reserved=p["reserved"], priceFrom=p["priceFrom"], priceTo=p["priceTo"]),
             costs=dict(currency="EUR", budget=budget, spent=spent, forecast=forecast, categories=cats),
-            milestones=milestones, photos=photos, renders=renders,
+            milestones=milestones, photos=photos, renders=renders, model=MODELS[p["style"]],
         ))
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     DATA_FILE.write_text(json.dumps(out, indent=2) + "\n")

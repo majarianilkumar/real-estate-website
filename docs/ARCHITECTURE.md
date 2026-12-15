@@ -29,6 +29,7 @@ flowchart LR
 - `pages/Home.tsx` and `pages/PropertyPage.tsx` are the two screens. Routing uses `HashRouter`, so the built site works on any static host.
 - `api.ts` is the only file that talks to the network. With `VITE_DEMO=1` it reads `data/properties.json` and filters in the browser; otherwise it calls `/api/*`.
 - `components/CompareSlider.tsx` clips the site photo over the final render using `clip-path`. It supports pointer drag and keyboard arrows.
+- `components/HouseViewer.tsx` renders the 3D view with three.js (lazy-loaded, so the list page stays light). It builds the house from the property's `model` (volumes, floors, roof type) for any construction percentage.
 - Styling is Tailwind v4 with theme tokens in `index.css` (paper, ink, safety-orange accent). Fraunces for headings, Hanken Grotesk for text, JetBrains Mono for figures.
 
 **Backend (`server/`)**

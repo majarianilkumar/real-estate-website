@@ -53,6 +53,7 @@ describe("GET /api/properties/:slug", () => {
     assert.ok(body.photos.length > 1);
     assert.ok(body.renders.length >= 1);
     assert.ok(body.costs.forecast >= body.costs.budget);
+    assert.ok(body.model.volumes.length >= 1);
   });
 
   it("returns 404 for unknown slug", async () => {

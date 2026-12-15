@@ -162,7 +162,31 @@
         "title": "Evening view",
         "url": "images/lakeview-villas/render-2.svg"
       }
-    ]
+    ],
+    "model": {
+      "floorHeight": 3.4,
+      "wall": "#F1EDE4",
+      "accent": "#8A5A3B",
+      "roof": "#3A3F46",
+      "volumes": [
+        {
+          "x": -4,
+          "z": 0,
+          "w": 16,
+          "d": 11,
+          "floors": 2,
+          "roof": "flat"
+        },
+        {
+          "x": 8.5,
+          "z": 1,
+          "w": 10,
+          "d": 9,
+          "floors": 1,
+          "roof": "flat"
+        }
+      ]
+    }
   },
   {
     "id": "harbor-tower",
@@ -327,7 +351,39 @@
         "title": "Evening view",
         "url": "images/harbor-tower/render-2.svg"
       }
-    ]
+    ],
+    "model": {
+      "floorHeight": 3.1,
+      "wall": "#DCE3E9",
+      "accent": "#2F4B63",
+      "roof": "#3A3F46",
+      "volumes": [
+        {
+          "x": 0,
+          "z": 0,
+          "w": 12,
+          "d": 12,
+          "floors": 11,
+          "roof": "flat"
+        },
+        {
+          "x": -10.5,
+          "z": 0,
+          "w": 9,
+          "d": 10,
+          "floors": 3,
+          "roof": "flat"
+        },
+        {
+          "x": 10,
+          "z": 0,
+          "w": 8,
+          "d": 10,
+          "floors": 4,
+          "roof": "flat"
+        }
+      ]
+    }
   },
   {
     "id": "maple-row-townhomes",
@@ -492,7 +548,51 @@
         "title": "Evening view",
         "url": "images/maple-row-townhomes/render-2.svg"
       }
-    ]
+    ],
+    "model": {
+      "floorHeight": 3.0,
+      "wall": "#E9DFD0",
+      "accent": "#5A4636",
+      "roof": "#7A3E2E",
+      "volumes": [
+        {
+          "x": -9.75,
+          "z": 0,
+          "w": 6.5,
+          "d": 11,
+          "floors": 3,
+          "roof": "gable",
+          "wall": "#E9DFD0"
+        },
+        {
+          "x": -3.25,
+          "z": 0,
+          "w": 6.5,
+          "d": 11,
+          "floors": 3,
+          "roof": "gable",
+          "wall": "#D9C9B2"
+        },
+        {
+          "x": 3.25,
+          "z": 0,
+          "w": 6.5,
+          "d": 11,
+          "floors": 3,
+          "roof": "gable",
+          "wall": "#E4D5C8"
+        },
+        {
+          "x": 9.75,
+          "z": 0,
+          "w": 6.5,
+          "d": 11,
+          "floors": 3,
+          "roof": "gable",
+          "wall": "#D3D9D0"
+        }
+      ]
+    }
   },
   {
     "id": "riverside-lofts",
@@ -636,7 +736,23 @@
         "title": "Evening view",
         "url": "images/riverside-lofts/render-2.svg"
       }
-    ]
+    ],
+    "model": {
+      "floorHeight": 3.4,
+      "wall": "#B2583D",
+      "accent": "#2B2B2B",
+      "roof": "#2F3237",
+      "volumes": [
+        {
+          "x": 0,
+          "z": 0,
+          "w": 30,
+          "d": 13,
+          "floors": 4,
+          "roof": "flat"
+        }
+      ]
+    }
   },
   {
     "id": "pine-hill-cottages",
@@ -801,6 +917,30 @@
         "title": "Evening view",
         "url": "images/pine-hill-cottages/render-2.svg"
       }
-    ]
+    ],
+    "model": {
+      "floorHeight": 3.2,
+      "wall": "#EBDFC6",
+      "accent": "#4F6F52",
+      "roof": "#4A4F57",
+      "volumes": [
+        {
+          "x": -6,
+          "z": 0,
+          "w": 12,
+          "d": 9,
+          "floors": 2,
+          "roof": "gable"
+        },
+        {
+          "x": 6.5,
+          "z": 0.5,
+          "w": 10,
+          "d": 8,
+          "floors": 1,
+          "roof": "gable"
+        }
+      ]
+    }
   }
 ]

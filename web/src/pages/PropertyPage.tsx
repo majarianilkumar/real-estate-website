@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { NotFoundError, assetUrl, getProperty } from "../api";
 import { CompareSlider } from "../components/CompareSlider";
@@ -9,6 +9,8 @@ import { PhotoStrip } from "../components/PhotoStrip";
 import { useAsync } from "../hooks";
 import { monthYear, shortDate } from "../lib/format";
 import type { Property } from "../types";
+
+const HouseViewer = lazy(() => import("../components/HouseViewer"));
 
 function Content({ p }: { p: Property }) {
   const photos = useMemo(() => [...p.photos].sort((a, b) => a.date.localeCompare(b.date)), [p.photos]);
@@ -84,6 +86,26 @@ function Content({ p }: { p: Property }) {
               or pick any earlier photo below to compare it with the final render.
             </p>
           </section>
+
+          {p.model && (
+            <section aria-labelledby="3d-h">
+              <h2 id="3d-h" className="font-display mb-4 text-3xl font-semibold">
+                3D view
+              </h2>
+              <Suspense
+                fallback={
+                  <div className="grid aspect-[16/10] w-full place-items-center rounded-2xl border border-line bg-card text-muted">
+                    Loading 3D model…
+                  </div>
+                }
+              >
+                <HouseViewer model={p.model} progress={p.progress} />
+              </Suspense>
+              <p className="mt-3 text-sm text-muted">
+                A simplified model of the building. Drag the slider to see it from foundation to finished.
+              </p>
+            </section>
+          )}
 
           <section aria-labelledby="photos-h">
             <h2 id="photos-h" className="font-display mb-4 text-3xl font-semibold">

@@ -18,6 +18,14 @@ export interface CostCategory {
   spent: number;
 }
 
+export interface HouseModel {
+  floorHeight: number;
+  wall: string;
+  accent: string;
+  roof: string;
+  volumes: { x: number; z: number; w: number; d: number; floors: number; roof: "flat" | "gable"; wall?: string }[];
+}
+
 export interface Property {
   id: string;
   slug: string;
@@ -36,6 +44,7 @@ export interface Property {
   milestones: { title: string; date: string; done: boolean }[];
   photos: Photo[];
   renders: Render[];
+  model?: HouseModel;
 }
 
 export interface PropertySummary {
