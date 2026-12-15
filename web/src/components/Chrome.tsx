@@ -22,12 +22,12 @@ export function useGoTo() {
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="Topout home">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="Majari Builders home">
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#2B1B12" />
         <path d="M8 24V14h5v10M13 24V8h6v16M19 24V16h5v8" fill="none" stroke="#FEF7F2" strokeWidth="2.2" />
       </svg>
-      <span className="font-display text-2xl font-extrabold tracking-tight">Topout</span>
+      <span className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Majari Builders</span>
     </Link>
   );
 }

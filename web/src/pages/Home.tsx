@@ -162,7 +162,7 @@ export default function Home() {
             We Show You Every Step of the Build
           </h2>
           <p className="mt-6 text-lg font-semibold leading-relaxed text-muted">
-            Topout follows each home from the first dig to the final handover, so you can see what has been built, what
+            Majari Builders follows each home from the first dig to the final handover, so you can see what has been built, what
             is still to come and where the money is going.
           </p>
           <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
@@ -173,11 +173,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Topout */}
+      {/* Why Majari Builders */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-12">
           <SectionHeading
-            title="Why Topout"
+            title="Why Majari Builders"
             sub="Everything you need to follow a build from first dig to handover, on one page."
           />
           <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
