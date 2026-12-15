@@ -1,0 +1,806 @@
+[
+  {
+    "id": "lakeview-villas",
+    "slug": "lakeview-villas",
+    "name": "Lakeview Villas",
+    "type": "Villa",
+    "developer": "Alpenhaus Bau",
+    "location": {
+      "city": "Starnberg",
+      "region": "Bavaria",
+      "country": "Germany"
+    },
+    "status": "Envelope",
+    "progress": 76,
+    "description": "Six architect-designed lakeside villas with large glazed fronts, timber accents and private jetty access. Passive-house standard with ground-source heat pumps.",
+    "startDate": "2026-02-09",
+    "estimatedCompletion": "2027-07-15",
+    "specs": {
+      "areaSqm": 285,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floors": 2
+    },
+    "sales": {
+      "units": 6,
+      "reserved": 4,
+      "priceFrom": 1450000,
+      "priceTo": 1890000
+    },
+    "costs": {
+      "currency": "EUR",
+      "budget": 7200000.0,
+      "spent": 5012000.0,
+      "forecast": 7351000.0,
+      "categories": [
+        {
+          "name": "Land and permits",
+          "budget": 864000.0,
+          "spent": 864000.0
+        },
+        {
+          "name": "Foundation and structure",
+          "budget": 1728000.0,
+          "spent": 1728000.0
+        },
+        {
+          "name": "Envelope",
+          "budget": 1440000.0,
+          "spent": 1152000.0
+        },
+        {
+          "name": "Building services (MEP)",
+          "budget": 1152000.0,
+          "spent": 749000.0
+        },
+        {
+          "name": "Interior finishing",
+          "budget": 1224000.0,
+          "spent": 385000.0
+        },
+        {
+          "name": "Landscaping and external",
+          "budget": 288000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Contingency",
+          "budget": 504000.0,
+          "spent": 134000.0
+        }
+      ]
+    },
+    "milestones": [
+      {
+        "title": "Permit granted and site set up",
+        "date": "2026-02-09",
+        "done": true
+      },
+      {
+        "title": "Groundbreaking",
+        "date": "2026-03-07",
+        "done": true
+      },
+      {
+        "title": "Foundation complete",
+        "date": "2026-05-03",
+        "done": true
+      },
+      {
+        "title": "Structure topped out",
+        "date": "2026-09-26",
+        "done": true
+      },
+      {
+        "title": "Weathertight envelope",
+        "date": "2027-04-02",
+        "done": false
+      },
+      {
+        "title": "Interior finishing",
+        "date": "2027-06-19",
+        "done": false
+      },
+      {
+        "title": "Handover",
+        "date": "2027-07-15",
+        "done": false
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "date": "2026-02-20",
+        "stage": "Site preparation",
+        "caption": "Excavation complete, drainage laid",
+        "url": "images/lakeview-villas/photo-1.svg"
+      },
+      {
+        "id": "photo-2",
+        "date": "2026-04-02",
+        "stage": "Foundation",
+        "caption": "Foundation slab poured, column rebar in place",
+        "url": "images/lakeview-villas/photo-2.svg"
+      },
+      {
+        "id": "photo-3",
+        "date": "2026-06-12",
+        "stage": "Structure",
+        "caption": "Structural frame rising, floor 1 of 2",
+        "url": "images/lakeview-villas/photo-3.svg"
+      },
+      {
+        "id": "photo-4",
+        "date": "2026-08-05",
+        "stage": "Structure",
+        "caption": "Frame topped out",
+        "url": "images/lakeview-villas/photo-4.svg"
+      },
+      {
+        "id": "photo-5",
+        "date": "2026-10-14",
+        "stage": "Envelope",
+        "caption": "Walls going up, scaffolding in place",
+        "url": "images/lakeview-villas/photo-5.svg"
+      },
+      {
+        "id": "photo-6",
+        "date": "2026-12-05",
+        "stage": "Envelope",
+        "caption": "Walls going up, scaffolding in place",
+        "url": "images/lakeview-villas/photo-6.svg"
+      }
+    ],
+    "renders": [
+      {
+        "id": "render-1",
+        "title": "Street view, daytime",
+        "url": "images/lakeview-villas/render-1.svg"
+      },
+      {
+        "id": "render-2",
+        "title": "Evening view",
+        "url": "images/lakeview-villas/render-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "harbor-tower",
+    "slug": "harbor-tower",
+    "name": "Harbor Tower",
+    "type": "Apartment tower",
+    "developer": "Nordkai Development",
+    "location": {
+      "city": "Hamburg",
+      "region": "HafenCity",
+      "country": "Germany"
+    },
+    "status": "Envelope",
+    "progress": 57,
+    "description": "An 11-storey waterfront tower with a landscaped podium, co-working lounge and rooftop terrace. 84 apartments from compact one-beds to sky penthouses.",
+    "startDate": "2025-11-03",
+    "estimatedCompletion": "2027-10-01",
+    "specs": {
+      "areaSqm": 78,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floors": 11
+    },
+    "sales": {
+      "units": 84,
+      "reserved": 51,
+      "priceFrom": 420000,
+      "priceTo": 1190000
+    },
+    "costs": {
+      "currency": "EUR",
+      "budget": 62000000.0,
+      "spent": 29606000.0,
+      "forecast": 64852000.0,
+      "categories": [
+        {
+          "name": "Land and permits",
+          "budget": 7440000.0,
+          "spent": 7440000.0
+        },
+        {
+          "name": "Foundation and structure",
+          "budget": 14880000.0,
+          "spent": 14880000.0
+        },
+        {
+          "name": "Envelope",
+          "budget": 12400000.0,
+          "spent": 4684000.0
+        },
+        {
+          "name": "Building services (MEP)",
+          "budget": 9920000.0,
+          "spent": 1736000.0
+        },
+        {
+          "name": "Interior finishing",
+          "budget": 10540000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Landscaping and external",
+          "budget": 2480000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Contingency",
+          "budget": 4340000.0,
+          "spent": 866000.0
+        }
+      ]
+    },
+    "milestones": [
+      {
+        "title": "Permit granted and site set up",
+        "date": "2025-11-03",
+        "done": true
+      },
+      {
+        "title": "Groundbreaking",
+        "date": "2025-12-08",
+        "done": true
+      },
+      {
+        "title": "Foundation complete",
+        "date": "2026-02-23",
+        "done": true
+      },
+      {
+        "title": "Structure topped out",
+        "date": "2026-09-06",
+        "done": true
+      },
+      {
+        "title": "Weathertight envelope",
+        "date": "2027-05-15",
+        "done": false
+      },
+      {
+        "title": "Interior finishing",
+        "date": "2027-08-27",
+        "done": false
+      },
+      {
+        "title": "Handover",
+        "date": "2027-10-01",
+        "done": false
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "date": "2025-11-20",
+        "stage": "Site preparation",
+        "caption": "Excavation complete, drainage laid",
+        "url": "images/harbor-tower/photo-1.svg"
+      },
+      {
+        "id": "photo-2",
+        "date": "2026-01-28",
+        "stage": "Foundation",
+        "caption": "Foundation slab poured, column rebar in place",
+        "url": "images/harbor-tower/photo-2.svg"
+      },
+      {
+        "id": "photo-3",
+        "date": "2026-04-15",
+        "stage": "Structure",
+        "caption": "Structural frame rising, floor 4 of 11",
+        "url": "images/harbor-tower/photo-3.svg"
+      },
+      {
+        "id": "photo-4",
+        "date": "2026-07-02",
+        "stage": "Structure",
+        "caption": "Structural frame rising, floor 8 of 11",
+        "url": "images/harbor-tower/photo-4.svg"
+      },
+      {
+        "id": "photo-5",
+        "date": "2026-09-10",
+        "stage": "Structure",
+        "caption": "Frame topped out",
+        "url": "images/harbor-tower/photo-5.svg"
+      },
+      {
+        "id": "photo-6",
+        "date": "2026-12-03",
+        "stage": "Envelope",
+        "caption": "Walls going up, scaffolding in place",
+        "url": "images/harbor-tower/photo-6.svg"
+      }
+    ],
+    "renders": [
+      {
+        "id": "render-1",
+        "title": "Street view, daytime",
+        "url": "images/harbor-tower/render-1.svg"
+      },
+      {
+        "id": "render-2",
+        "title": "Evening view",
+        "url": "images/harbor-tower/render-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "maple-row-townhomes",
+    "slug": "maple-row-townhomes",
+    "name": "Maple Row Townhomes",
+    "type": "Townhouse",
+    "developer": "Isar Wohnbau",
+    "location": {
+      "city": "Munich",
+      "region": "Messestadt Riem",
+      "country": "Germany"
+    },
+    "status": "Finishing",
+    "progress": 88,
+    "description": "Twelve family townhouses around a shared green courtyard. Three floors, private garden and EV-ready parking, a short walk from the tram.",
+    "startDate": "2026-01-12",
+    "estimatedCompletion": "2027-03-31",
+    "specs": {
+      "areaSqm": 164,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floors": 3
+    },
+    "sales": {
+      "units": 12,
+      "reserved": 9,
+      "priceFrom": 690000,
+      "priceTo": 820000
+    },
+    "costs": {
+      "currency": "EUR",
+      "budget": 9600000.0,
+      "spent": 8191000.0,
+      "forecast": 9734000.0,
+      "categories": [
+        {
+          "name": "Land and permits",
+          "budget": 1152000.0,
+          "spent": 1152000.0
+        },
+        {
+          "name": "Foundation and structure",
+          "budget": 2304000.0,
+          "spent": 2304000.0
+        },
+        {
+          "name": "Envelope",
+          "budget": 1920000.0,
+          "spent": 1920000.0
+        },
+        {
+          "name": "Building services (MEP)",
+          "budget": 1536000.0,
+          "spent": 1459000.0
+        },
+        {
+          "name": "Interior finishing",
+          "budget": 1632000.0,
+          "spent": 1072000.0
+        },
+        {
+          "name": "Landscaping and external",
+          "budget": 384000.0,
+          "spent": 77000.0
+        },
+        {
+          "name": "Contingency",
+          "budget": 672000.0,
+          "spent": 207000.0
+        }
+      ]
+    },
+    "milestones": [
+      {
+        "title": "Permit granted and site set up",
+        "date": "2026-01-12",
+        "done": true
+      },
+      {
+        "title": "Groundbreaking",
+        "date": "2026-02-03",
+        "done": true
+      },
+      {
+        "title": "Foundation complete",
+        "date": "2026-03-24",
+        "done": true
+      },
+      {
+        "title": "Structure topped out",
+        "date": "2026-07-26",
+        "done": true
+      },
+      {
+        "title": "Weathertight envelope",
+        "date": "2027-01-01",
+        "done": true
+      },
+      {
+        "title": "Interior finishing",
+        "date": "2027-03-09",
+        "done": false
+      },
+      {
+        "title": "Handover",
+        "date": "2027-03-31",
+        "done": false
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "date": "2026-01-26",
+        "stage": "Site preparation",
+        "caption": "Excavation complete, drainage laid",
+        "url": "images/maple-row-townhomes/photo-1.svg"
+      },
+      {
+        "id": "photo-2",
+        "date": "2026-03-09",
+        "stage": "Foundation",
+        "caption": "Foundation slab poured, column rebar in place",
+        "url": "images/maple-row-townhomes/photo-2.svg"
+      },
+      {
+        "id": "photo-3",
+        "date": "2026-05-18",
+        "stage": "Structure",
+        "caption": "Frame topped out",
+        "url": "images/maple-row-townhomes/photo-3.svg"
+      },
+      {
+        "id": "photo-4",
+        "date": "2026-07-30",
+        "stage": "Envelope",
+        "caption": "Walls going up, scaffolding in place",
+        "url": "images/maple-row-townhomes/photo-4.svg"
+      },
+      {
+        "id": "photo-5",
+        "date": "2026-09-24",
+        "stage": "Envelope",
+        "caption": "Roof closed, window openings framed",
+        "url": "images/maple-row-townhomes/photo-5.svg"
+      },
+      {
+        "id": "photo-6",
+        "date": "2026-12-09",
+        "stage": "Finishing",
+        "caption": "Windows fitted, facade finishing",
+        "url": "images/maple-row-townhomes/photo-6.svg"
+      }
+    ],
+    "renders": [
+      {
+        "id": "render-1",
+        "title": "Street view, daytime",
+        "url": "images/maple-row-townhomes/render-1.svg"
+      },
+      {
+        "id": "render-2",
+        "title": "Evening view",
+        "url": "images/maple-row-townhomes/render-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "riverside-lofts",
+    "slug": "riverside-lofts",
+    "name": "Riverside Lofts",
+    "type": "Mixed-use",
+    "developer": "Spree Urban",
+    "location": {
+      "city": "Berlin",
+      "region": "Rummelsburg",
+      "country": "Germany"
+    },
+    "status": "Foundation",
+    "progress": 16,
+    "description": "A brick-clad conversion and extension of a former river warehouse: 28 lofts above ground-floor studios and a cafe, with double-height ceilings.",
+    "startDate": "2026-09-14",
+    "estimatedCompletion": "2028-04-30",
+    "specs": {
+      "areaSqm": 96,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floors": 4
+    },
+    "sales": {
+      "units": 28,
+      "reserved": 11,
+      "priceFrom": 510000,
+      "priceTo": 960000
+    },
+    "costs": {
+      "currency": "EUR",
+      "budget": 21000000.0,
+      "spent": 3834000.0,
+      "forecast": 21000000.0,
+      "categories": [
+        {
+          "name": "Land and permits",
+          "budget": 2520000.0,
+          "spent": 2520000.0
+        },
+        {
+          "name": "Foundation and structure",
+          "budget": 5040000.0,
+          "spent": 1232000.0
+        },
+        {
+          "name": "Envelope",
+          "budget": 4200000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Building services (MEP)",
+          "budget": 3360000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Interior finishing",
+          "budget": 3570000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Landscaping and external",
+          "budget": 840000.0,
+          "spent": 0.0
+        },
+        {
+          "name": "Contingency",
+          "budget": 1470000.0,
+          "spent": 82000.0
+        }
+      ]
+    },
+    "milestones": [
+      {
+        "title": "Permit granted and site set up",
+        "date": "2026-09-14",
+        "done": true
+      },
+      {
+        "title": "Groundbreaking",
+        "date": "2026-10-14",
+        "done": true
+      },
+      {
+        "title": "Foundation complete",
+        "date": "2026-12-18",
+        "done": true
+      },
+      {
+        "title": "Structure topped out",
+        "date": "2027-06-02",
+        "done": false
+      },
+      {
+        "title": "Weathertight envelope",
+        "date": "2028-01-02",
+        "done": false
+      },
+      {
+        "title": "Interior finishing",
+        "date": "2028-03-31",
+        "done": false
+      },
+      {
+        "title": "Handover",
+        "date": "2028-04-30",
+        "done": false
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "date": "2026-09-22",
+        "stage": "Site preparation",
+        "caption": "Site cleared, excavation under way",
+        "url": "images/riverside-lofts/photo-1.svg"
+      },
+      {
+        "id": "photo-2",
+        "date": "2026-10-20",
+        "stage": "Site preparation",
+        "caption": "Excavation complete, drainage laid",
+        "url": "images/riverside-lofts/photo-2.svg"
+      },
+      {
+        "id": "photo-3",
+        "date": "2026-12-08",
+        "stage": "Foundation",
+        "caption": "Foundation slab poured, column rebar in place",
+        "url": "images/riverside-lofts/photo-3.svg"
+      }
+    ],
+    "renders": [
+      {
+        "id": "render-1",
+        "title": "Street view, daytime",
+        "url": "images/riverside-lofts/render-1.svg"
+      },
+      {
+        "id": "render-2",
+        "title": "Evening view",
+        "url": "images/riverside-lofts/render-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "pine-hill-cottages",
+    "slug": "pine-hill-cottages",
+    "name": "Pine Hill Cottages",
+    "type": "Eco cottage",
+    "developer": "Schwarzwald Eco Homes",
+    "location": {
+      "city": "Freiburg",
+      "region": "Black Forest edge",
+      "country": "Germany"
+    },
+    "status": "Finishing",
+    "progress": 95,
+    "description": "Eight timber-frame cottages with rooftop solar, rainwater harvesting and a shared forest-garden. Built to KfW 40 energy standard.",
+    "startDate": "2026-03-02",
+    "estimatedCompletion": "2027-02-28",
+    "specs": {
+      "areaSqm": 132,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floors": 2
+    },
+    "sales": {
+      "units": 8,
+      "reserved": 6,
+      "priceFrom": 640000,
+      "priceTo": 745000
+    },
+    "costs": {
+      "currency": "EUR",
+      "budget": 5600000.0,
+      "spent": 5127000.0,
+      "forecast": 5762000.0,
+      "categories": [
+        {
+          "name": "Land and permits",
+          "budget": 672000.0,
+          "spent": 672000.0
+        },
+        {
+          "name": "Foundation and structure",
+          "budget": 1344000.0,
+          "spent": 1344000.0
+        },
+        {
+          "name": "Envelope",
+          "budget": 1120000.0,
+          "spent": 1120000.0
+        },
+        {
+          "name": "Building services (MEP)",
+          "budget": 896000.0,
+          "spent": 896000.0
+        },
+        {
+          "name": "Interior finishing",
+          "budget": 952000.0,
+          "spent": 816000.0
+        },
+        {
+          "name": "Landscaping and external",
+          "budget": 224000.0,
+          "spent": 149000.0
+        },
+        {
+          "name": "Contingency",
+          "budget": 392000.0,
+          "spent": 130000.0
+        }
+      ]
+    },
+    "milestones": [
+      {
+        "title": "Permit granted and site set up",
+        "date": "2026-03-02",
+        "done": true
+      },
+      {
+        "title": "Groundbreaking",
+        "date": "2026-03-20",
+        "done": true
+      },
+      {
+        "title": "Foundation complete",
+        "date": "2026-04-29",
+        "done": true
+      },
+      {
+        "title": "Structure topped out",
+        "date": "2026-08-09",
+        "done": true
+      },
+      {
+        "title": "Weathertight envelope",
+        "date": "2026-12-17",
+        "done": true
+      },
+      {
+        "title": "Interior finishing",
+        "date": "2027-02-10",
+        "done": true
+      },
+      {
+        "title": "Handover",
+        "date": "2027-02-28",
+        "done": false
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "date": "2026-03-10",
+        "stage": "Site preparation",
+        "caption": "Excavation complete, drainage laid",
+        "url": "images/pine-hill-cottages/photo-1.svg"
+      },
+      {
+        "id": "photo-2",
+        "date": "2026-05-06",
+        "stage": "Foundation",
+        "caption": "Foundation slab poured, column rebar in place",
+        "url": "images/pine-hill-cottages/photo-2.svg"
+      },
+      {
+        "id": "photo-3",
+        "date": "2026-07-14",
+        "stage": "Structure",
+        "caption": "Frame topped out",
+        "url": "images/pine-hill-cottages/photo-3.svg"
+      },
+      {
+        "id": "photo-4",
+        "date": "2026-09-30",
+        "stage": "Envelope",
+        "caption": "Roof closed, window openings framed",
+        "url": "images/pine-hill-cottages/photo-4.svg"
+      },
+      {
+        "id": "photo-5",
+        "date": "2026-11-20",
+        "stage": "Finishing",
+        "caption": "Windows fitted, facade finishing",
+        "url": "images/pine-hill-cottages/photo-5.svg"
+      },
+      {
+        "id": "photo-6",
+        "date": "2026-12-10",
+        "stage": "Finishing",
+        "caption": "Windows fitted, facade finishing",
+        "url": "images/pine-hill-cottages/photo-6.svg"
+      }
+    ],
+    "renders": [
+      {
+        "id": "render-1",
+        "title": "Street view, daytime",
+        "url": "images/pine-hill-cottages/render-1.svg"
+      },
+      {
+        "id": "render-2",
+        "title": "Evening view",
+        "url": "images/pine-hill-cottages/render-2.svg"
+      }
+    ]
+  }
+]
